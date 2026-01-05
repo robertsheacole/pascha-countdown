@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orthodox Lenten Journey to Pascha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a227;
+            --gold-light: #e8d48b;
+            --burgundy: #722f37;
+            --burgundy-dark: #4a1f24;
+            --cream: #f8f4e9;
+            --purple: #4a3f6b;
+            --purple-deep: #2d2642;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            background: linear-gradient(135deg, var(--purple-deep) 0%, var(--burgundy-dark) 50%, var(--purple-deep) 100%);
+            min-height: 100vh;
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* Decorative background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(201, 162, 39, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(201, 162, 39, 0.03) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L30 55 M5 30 L55 30' stroke='%23c9a227' stroke-width='0.3' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header with Orthodox Cross */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 2rem;
+        }
+
+        .orthodox-cross {
+            width: 60px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .orthodox-cross::before {
+            content: '☦';
+            font-size: 4rem;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(201, 162, 39, 0.5);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            opacity: 0.9;
+        }
+
+        /* Pascha Countdown */
+        .countdown-section {
+            background: linear-gradient(135deg, rgba(201, 162, 39, 0.15) 0%, rgba(114, 47, 55, 0.2) 100%);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .countdown-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            letter-spacing: 0.15em;
+        }
+
+        .countdown-display {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .countdown-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 80px;
+        }
+
+        .countdown-number {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--cream);
+            line-height: 1;
+            text-shadow: 0 0 10px rgba(201, 162, 39, 0.3);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.3rem;
+        }
+
+        .pascha-date {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            color: var(--gold-light);
+        }
+
+        /* Current Sunday Card */
+        .current-sunday {
+            background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .current-sunday::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 162, 39, 0.1) 0%, transparent 50%);
+            animation: shimmer 8s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .current-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .current-sunday-name {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .current-sunday-date {
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .current-sunday-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(248, 244, 233, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            font-style: italic;
+        }
+
+        .gospel-reading {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(201, 162, 39, 0.3);
+            position: relative;
+        }
+
+        .gospel-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .gospel-text {
+            font-size: 1rem;
+            color: var(--gold-light);
+        }
+
+        /* Timeline */
+        .timeline-section {
+            margin-top: 3rem;
+        }
+
+        .timeline-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: 0.1em;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--gold), var(--burgundy), var(--gold));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border: 1px solid rgba(201, 162, 39, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            background: rgba(201, 162, 39, 0.1);
+            border-color: rgba(201, 162, 39, 0.4);
+            transform: translateX(5px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--burgundy);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+        }
+
+        .timeline-item.current::before {
+            background: var(--gold);
+            box-shadow: 0 0 15px var(--gold);
+            width: 16px;
+            height: 16px;
+            left: -28px;
+        }
+
+        .timeline-item.current {
+            background: rgba(201, 162, 39, 0.15);
+            border-color: var(--gold);
+        }
+
+        .timeline-item.past {
+            opacity: 0.5;
+        }
+
+        .timeline-item.past::before {
+            background: var(--gold);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--cream);
+        }
+
+        .timeline-item.pascha {
+            background: linear-gradient(135deg, rgba(201, 162, 39, 0.2) 0%, rgba(114, 47, 55, 0.2) 100%);
+            border-color: var(--gold);
+        }
+
+        .timeline-item.pascha .timeline-name {
+            color: var(--gold);
+            font-size: 1.3rem;
+        }
+
+        .timeline-item.pascha::before {
+            background: var(--gold);
+            width: 18px;
+            height: 18px;
+            left: -29px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            border-top: 1px solid rgba(201, 162, 39, 0.2);
+            font-size: 0.9rem;
+            color: var(--gold-light);
+            opacity: 0.7;
+        }
+
+        .footer-quote {
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .current-sunday-name {
+                font-size: 1.5rem;
+            }
+
+            .countdown-number {
+                font-size: 2rem;
+            }
+
+            .countdown-unit {
+                min-width: 60px;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="orthodox-cross"></div>
+            <h1>Journey to Pascha</h1>
+            <p class="subtitle">The Lenten Triodion</p>
+        </header>
+
+        <section class="countdown-section">
+            <h2 class="countdown-title">Until the Resurrection</h2>
+            <div class="countdown-display" id="countdown">
+                <div class="countdown-unit">
+                    <span class="countdown-number" id="days">--</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-unit">
+                    <span class="countdown-number" id="hours">--</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-unit">
+                    <span class="countdown-number" id="minutes">--</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-unit">
+                    <span class="countdown-number" id="seconds">--</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+            <p class="pascha-date">Holy Pascha — April 12, 2026</p>
+        </section>
+
+        <section class="current-sunday" id="currentSunday">
+            <span class="current-label">Upcoming Sunday</span>
+            <h2 class="current-sunday-name" id="sundayName">Loading...</h2>
+            <p class="current-sunday-date" id="sundayDate"></p>
+            <p class="current-sunday-description" id="sundayDescription"></p>
+            <div class="gospel-reading">
+                <p class="gospel-label">Gospel Reading</p>
+                <p class="gospel-text" id="gospelReading"></p>
+            </div>
+        </section>
+
+        <section class="timeline-section">
+            <h2 class="timeline-title">The Lenten Journey</h2>
+            <div class="timeline" id="timeline"></div>
+        </section>
+
+        <footer>
+            <p class="footer-quote">"The gates of repentance, do Thou open unto me, O Giver of Life..."</p>
+            <p>Orthodox Lenten Calendar 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Pascha 2026: April 12
+        const pascha2026 = new Date('2026-04-12T00:00:00');
+
+        // All significant Sundays and dates
+        const lentDates = [
+            {
+                date: '2026-01-25',
+                name: 'Sunday of Zacchaeus',
+                description: 'Christ calls Zacchaeus down from the sycamore tree, teaching us that the Lord seeks out those who desire Him, no matter how far they have strayed.',
+                gospel: 'Luke 19:1-10',
+                type: 'prelent'
+            },
+            {
+                date: '2026-02-01',
+                name: 'Sunday of the Publican & Pharisee',
+                description: 'The Triodion begins. We learn true humility from the Publican who prayed, "God, be merciful to me a sinner," and are warned against the pride of the Pharisee.',
+                gospel: 'Luke 18:10-14',
+                type: 'prelent'
+            },
+            {
+                date: '2026-02-08',
+                name: 'Sunday of the Prodigal Son',
+                description: 'The Father\'s boundless mercy awaits all who return. "I will arise and go to my Father." This week, normal fasting resumes on Wednesday and Friday.',
+                gospel: 'Luke 15:11-32',
+                type: 'prelent'
+            },
+            {
+                date: '2026-02-14',
+                name: 'Saturday of Souls (Meatfare)',
+                description: 'We commemorate all the faithful departed, praying for their blessed repose.',
+                gospel: '',
+                type: 'souls'
+            },
+            {
+                date: '2026-02-15',
+                name: 'Sunday of the Last Judgment (Meatfare)',
+                description: 'Christ will separate the sheep from the goats. We are judged by our love for the least of His brethren. This is the last day to eat meat before Pascha.',
+                gospel: 'Matthew 25:31-46',
+                type: 'prelent'
+            },
+            {
+                date: '2026-02-22',
+                name: 'Sunday of Forgiveness (Cheesefare)',
+                description: 'Adam\'s exile from Paradise reminds us of our fallen state. At Vespers, we ask forgiveness of one another before entering the arena of Great Lent.',
+                gospel: 'Matthew 6:14-21',
+                type: 'prelent'
+            },
+            {
+                date: '2026-02-23',
+                name: 'Clean Monday — Great Lent Begins',
+                description: 'The fast begins in earnest. The Great Canon of St. Andrew is read throughout this first week.',
+                gospel: '',
+                type: 'lent'
+            },
+            {
+                date: '2026-03-01',
+                name: 'Sunday of Orthodoxy (1st Sunday of Lent)',
+                description: 'We celebrate the restoration of icons in 843 AD and the triumph of the Orthodox Faith over all heresies. The Synodikon is proclaimed.',
+                gospel: 'John 1:43-51',
+                type: 'lent'
+            },
+            {
+                date: '2026-03-08',
+                name: 'Sunday of St. Gregory Palamas (2nd Sunday)',
+                description: 'We honor the great defender of hesychasm who taught that we can truly know God through His uncreated energies.',
+                gospel: 'Mark 2:1-12',
+                type: 'lent'
+            },
+            {
+                date: '2026-03-15',
+                name: 'Sunday of the Holy Cross (3rd Sunday)',
+                description: 'The life-giving Cross is brought forth to strengthen us at the midpoint of our Lenten journey. "Take up your cross and follow Me."',
+                gospel: 'Mark 8:34-9:1',
+                type: 'lent'
+            },
+            {
+                date: '2026-03-22',
+                name: 'Sunday of St. John Climacus (4th Sunday)',
+                description: 'The author of "The Ladder of Divine Ascent" guides us in the spiritual struggle, ascending step by step toward theosis.',
+                gospel: 'Mark 9:17-31',
+                type: 'lent'
+            },
+            {
+                date: '2026-03-25',
+                name: 'The Annunciation',
+                description: 'The Archangel Gabriel announces to the Virgin Mary that she will bear the Son of God. Fish, wine, and oil are permitted.',
+                gospel: 'Luke 1:24-38',
+                type: 'feast'
+            },
+            {
+                date: '2026-03-29',
+                name: 'Sunday of St. Mary of Egypt (5th Sunday)',
+                description: 'The great penitent who lived 47 years in the desert shows us that no sin is beyond God\'s mercy when we truly repent.',
+                gospel: 'Mark 10:32-45',
+                type: 'lent'
+            },
+            {
+                date: '2026-04-04',
+                name: 'Lazarus Saturday',
+                description: '"Lazarus, come forth!" Christ demonstrates His power over death, prefiguring His own Resurrection.',
+                gospel: 'John 11:1-45',
+                type: 'holyweek'
+            },
+            {
+                date: '2026-04-05',
+                name: 'Palm Sunday — Entry into Jerusalem',
+                description: '"Hosanna! Blessed is He who comes in the name of the Lord!" The King enters His city humbly, riding on a donkey.',
+                gospel: 'John 12:1-18',
+                type: 'holyweek'
+            },
+            {
+                date: '2026-04-06',
+                name: 'Holy Monday',
+                description: 'The barren fig tree. Joseph is sold into Egypt by his brothers. The Bridegroom Matins begin.',
+                gospel: 'Matthew 21:18-43',
+                type: 'holyweek'
+            },
+            {
+                date: '2026-04-07',
+                name: 'Holy Tuesday',
+                description: 'The Parable of the Ten Virgins. "Behold, the Bridegroom comes at midnight..."',
+                gospel: 'Matthew 22:15-23:39',
+                type: 'holyweek'
+            },
+            {
+                date: '2026-04-08',
+                name: 'Holy Wednesday',
+                description: 'The woman with the alabaster jar of myrrh. Judas agrees to betray the Lord for thirty pieces of silver.',
+                gospel: 'Matthew 26:6-16',
+                type: 'holyweek'
+            },
+            {
+                date: '2026-04-09',
+                name: 'Holy Thursday — The Mystical Supper',
+                description: 'Christ washes the feet of His disciples and institutes the Holy Eucharist. The Twelve Gospels are read at Matins.',
+                gospel: 'Matthew 26:1-20, John 13:3-17',
+                type: 'holyweek'
+            },
+            {
+                date: '2026-04-10',
+                name: 'Holy Friday — The Crucifixion',
+                description: '"It is finished." The Royal Hours, the taking down from the Cross, the Lamentations at the Tomb.',
+                gospel: 'The Passion Gospels',
+                type: 'holyweek'
+            },
+            {
+                date: '2026-04-11',
+                name: 'Holy Saturday — The Harrowing of Hades',
+                description: 'Christ descends into Hades to free the righteous captives. "Arise, O God, and judge the earth!"',
+                gospel: 'Matthew 28:1-20',
+                type: 'holyweek'
+            },
+            {
+                date: '2026-04-12',
+                name: 'PASCHA — The Resurrection of Our Lord',
+                description: 'ΧΡΙΣΤΟΣ ΑΝΕΣΤΗ! Christ is Risen from the dead, trampling down death by death, and upon those in the tombs bestowing life!',
+                gospel: 'John 1:1-17',
+                type: 'pascha'
+            }
+        ];
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = pascha2026 - now;
+
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '0';
+                document.getElementById('hours').textContent = '0';
+                document.getElementById('minutes').textContent = '0';
+                document.getElementById('seconds').textContent = '0';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr + 'T00:00:00');
+            const options = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        function getUpcomingSunday() {
+            const now = new Date();
+            now.setHours(0, 0, 0, 0);
+
+            for (let item of lentDates) {
+                const itemDate = new Date(item.date + 'T00:00:00');
+                if (itemDate >= now && (item.type === 'prelent' || item.type === 'lent' || item.type === 'holyweek' || item.type === 'pascha')) {
+                    return item;
+                }
+            }
+            return lentDates[lentDates.length - 1];
+        }
+
+        function displayCurrentSunday() {
+            const sunday = getUpcomingSunday();
+            document.getElementById('sundayName').textContent = sunday.name;
+            document.getElementById('sundayDate').textContent = formatDate(sunday.date);
+            document.getElementById('sundayDescription').textContent = sunday.description;
+            document.getElementById('gospelReading').textContent = sunday.gospel || 'See service books';
+        }
+
+        function buildTimeline() {
+            const timeline = document.getElementById('timeline');
+            const now = new Date();
+            now.setHours(0, 0, 0, 0);
+
+            const upcomingSunday = getUpcomingSunday();
+
+            lentDates.forEach(item => {
+                const itemDate = new Date(item.date + 'T00:00:00');
+                const div = document.createElement('div');
+                div.className = 'timeline-item';
+
+                if (item.type === 'pascha') {
+                    div.classList.add('pascha');
+                }
+
+                if (itemDate < now) {
+                    div.classList.add('past');
+                } else if (item.date === upcomingSunday.date) {
+                    div.classList.add('current');
+                }
+
+                div.innerHTML = `
+                    <p class="timeline-date">${formatDate(item.date)}</p>
+                    <p class="timeline-name">${item.name}</p>
+                `;
+
+                timeline.appendChild(div);
+            });
+        }
+
+        // Initialize
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        displayCurrentSunday();
+        buildTimeline();
+    </script>
+</body>
+</html>
